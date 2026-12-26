@@ -59,7 +59,7 @@ Install: upload `canvas_clean_nozzle.cfg` and add `[include canvas_clean_nozzle.
 
 ### Holder for the Bambu Lab P2S silicone pad
 
-`Porta_pad_p2s.step` is a holder that lets you fit the silicone wiper pad of the Bambu Lab P2S in place of the stock CC1 pad (STEP, to print). The cleaning macro above works with it at the stock position.
+`Porta_pad_p2s.step` is a holder that lets you fit the silicone wiper pad of the Bambu Lab P2S in place of the stock pad on the CC1 CANVAS version (STEP, to print). The cleaning macro above works with it at the stock position.
 
 ## Installation
 

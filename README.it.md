@@ -59,7 +59,7 @@ Installazione: carica `canvas_clean_nozzle.cfg` e aggiungi `[include canvas_clea
 
 ### Supporto per il tampone in silicone della Bambu Lab P2S
 
-`Porta_pad_p2s.step` è un supporto che permette di montare il tampone di pulizia in silicone della Bambu Lab P2S al posto di quello originale della CC1 (file STEP, da stampare). La macro di pulizia qui sopra funziona con questo supporto nella posizione originale.
+`Porta_pad_p2s.step` è un supporto che permette di montare il tampone di pulizia in silicone della Bambu Lab P2S al posto di quello originale della CC1 versione CANVAS (file STEP, da stampare). La macro di pulizia qui sopra funziona con questo supporto nella posizione originale.
 
 ## Installazione
 
