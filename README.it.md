@@ -57,6 +57,10 @@ Parametri: `SCRAPES`, `PASSES`, `HOT_TEMP`, `Y_WIGGLE` (zig-zag verso il davanti
 
 Installazione: carica `canvas_clean_nozzle.cfg` e aggiungi `[include canvas_clean_nozzle.cfg]` in fondo a `printer.cfg`, dopo gli altri include, poi `FIRMWARE_RESTART`. Non serve nessun plugin.
 
+### Supporto per il tampone in silicone della Bambu Lab P2S
+
+`Porta_pad_p2s.step` è un supporto che permette di montare il tampone di pulizia in silicone della Bambu Lab P2S al posto di quello originale della CC1 (file STEP, da stampare). La macro di pulizia qui sopra funziona con questo supporto nella posizione originale.
+
 ## Installazione
 
 Klipper non parte se le sezioni di configurazione ci sono prima che i plugin siano nella cartella plugins, quindi l'installazione ha due fasi.

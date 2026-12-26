@@ -57,6 +57,10 @@ Parameters: `SCRAPES`, `PASSES`, `HOT_TEMP`, `Y_WIGGLE` (zig-zag towards the fro
 
 Install: upload `canvas_clean_nozzle.cfg` and add `[include canvas_clean_nozzle.cfg]` at the end of `printer.cfg`, after the other includes, then `FIRMWARE_RESTART`. No plugin needed.
 
+### Holder for the Bambu Lab P2S silicone pad
+
+`Porta_pad_p2s.step` is a holder that lets you fit the silicone wiper pad of the Bambu Lab P2S in place of the stock CC1 pad (STEP, to print). The cleaning macro above works with it at the stock position.
+
 ## Installation
 
 Klipper will not start if the config sections are present before the plugin files are in the plugins folder, so the installation has two steps.
