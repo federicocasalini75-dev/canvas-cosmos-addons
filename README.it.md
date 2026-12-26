@@ -1,6 +1,6 @@
 # Add-on CANVAS per COSMOS
 
-Due plugin Kalico per la **Elegoo Centauri Carbon con l'unità multicolore CANVAS** con **COSMOS (OpenCentauri)** e AFC.
+Due plugin Kalico e una macro di pulizia facoltativa per la **Elegoo Centauri Carbon con l'unità multicolore CANVAS** con **COSMOS (OpenCentauri)** e AFC.
 
 Provati su COSMOS 26.11.0 (Kalico + AFC), CC1 + CANVAS, PLA e PETG, stampe multicolore fino a 27 cambi colore e stampe monocolore di oltre 4 ore.
 
@@ -20,7 +20,7 @@ Sicurezze:
 
 - lo stop è gestito da un timer del reactor, quindi non dipende dalla coda G-code;
 - AFC ha sempre la precedenza: se durante una spinta AFC deve usare un motore (cambio colore, scarico), la spinta viene fermata prima, così il driver non risponde mai "already running";
-- **watchdog di stallo**: ogni 0,5 s controlla i 4 motori. Un motore che resta acceso per 3 s al 90% di potenza o più con il sensore hall fermo, oppure in retromarcia mentre AFC è fermo, viene spento e compare un messaggio in console. Il driver drv8833 non ha un rilevamento di stallo proprio;
+- **watchdog di stallo**: ogni 0,5 s controlla i 4 motori. Con AFC fermo, un motore che resta acceso per 3 s al 90% di potenza o più con il sensore hall fermo, oppure in retromarcia, viene spento e compare un messaggio in console. Il driver drv8833 non ha un rilevamento di stallo proprio. Il watchdog non interviene durante i caricamenti e gli scarichi di AFC, quando il motore della lane spinge di proposito contro l'estrusore;
 - se lo switch resta premuto senza spinta in corso (ad esempio un avvio perso), la spinta viene rilanciata;
 - il plugin non interviene durante i cambi colore, il riscaldamento o fuori stampa.
 
@@ -45,6 +45,17 @@ Così non si stampa con la bobina sbagliata quando l'ordine dei filamenti nello 
 - Il confronto del materiale è permissivo: un nome deve contenere l'altro (`PETG` corrisponde a `PETG-GF`).
 - `max_color_distance` (predefinito 80, distanza RGB) stabilisce quanto può essere diverso un colore.
 - Comandi: `AFC_AUTOMAP` (esegue subito l'abbinamento), `AFC_AUTOMAP_ENABLE ENABLE=0/1`.
+
+## 3. canvas_clean_nozzle.cfg: pulizia dell'ugello più accurata (facoltativa)
+
+La `CLEAN_NOZZLE` originale fa una passata sulla lama a V e tre sulla spazzola. Questa macro la sostituisce, nella stessa posizione, con due fasi:
+
+1. a caldo, senza ventola: 3 raschiature sulla lama a V e 6 passate sulla spazzola. Nella prima pulizia di `PRINT_START` (temperatura originale 200 °C) la fase a caldo si fa a 230 °C, perché a 200 °C il residuo di PETG è ancora gommoso e viene spalmato invece che tolto;
+2. ventola al massimo per 2 s mentre l'ugello torna alla temperatura di destinazione, poi altre 3 raschiature e 6 passate.
+
+Parametri: `SCRAPES`, `PASSES`, `HOT_TEMP`, `Y_WIGGLE` (zig-zag verso il davanti, spento di base), più `TARGET` e `RETRACT` come l'originale.
+
+Installazione: carica `canvas_clean_nozzle.cfg` e aggiungi `[include canvas_clean_nozzle.cfg]` in fondo a `printer.cfg`, dopo gli altri include, poi `FIRMWARE_RESTART`. Non serve nessun plugin.
 
 ## Installazione
 
@@ -81,6 +92,15 @@ max_color_distance: 80
 ```
 
 `disengage_distance` è 0 perché la retrazione di 0,5 mm a volte lasciava il motore bloccato in retromarcia: il movimento del drv8833 si ferma solo dopo un impulso hall (circa 3 mm), quindi un movimento corto che si blocca non finisce mai.
+
+## Errori di tastatura ("Probe triggered prior to movement")
+
+La CC1 tasta con 4 celle di carico sotto il piano. Se la mappatura del piano fallisce in punti casuali con `Probe triggered prior to movement`, `TAP_CHRONOLOGY` o `TAP_BREAK_CONTACT_TOO_LATE`:
+
+1. Pulisci l'ugello: basta una piccola goccia di PETG per rovinare i tocchi.
+2. Controlla le celle a stampante ferma: `LOAD_CELL_TARE`, poi `LOAD_CELL_READ` qualche volta. A piano libero tutti e 4 i canali devono restare entro pochi grammi. Poi premi un angolo e rilascia: tutti i canali devono tornare vicino a zero.
+3. Un canale che salta di decine di grammi a riposo, o che resta spostato dopo una pressione, indica un problema meccanico: qualcosa che tocca o blocca il piano (cavi, bordo del piano contro il telaio, spazzola, residui sotto il piano). Sulla mia macchina la causa era la custodia decorativa in plastica sotto la lastra di alluminio del piano: la lastra ci entra a misura ed è avvitata alla custodia, quindi quando il piano scalda la lastra non può dilatarsi liberamente e tutto il gruppo si vincola. Prima di toglierla un canale restava a −1 kg dopo una pressione; dopo averla tolta tutti i canali tornavano entro pochi grammi. Per toglierla senza dissaldare i fili del piano riscaldato ho dovuto romperla: fallo solo se te la senti, e tieni i cavi del piano lontani dal telaio.
+4. Anche un'attesa più lunga aiuta le celle ad assestarsi: imposta `heatsoak = 4` (minuti) in `cosmos.conf` e riavvia tutta la macchina.
 
 ## Consiglio hardware
 

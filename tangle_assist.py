@@ -178,7 +178,10 @@ class TangleAssist:
             except Exception:
                 hall = 0.0
             running = bool(getattr(motor, "active", False))
-            stalled = running and duty >= self.stall_duty and abs(hall) < 0.5
+            # solo con AFC fermo: durante carico/scarico AFC spinge il motore
+            # contro l'estrusore di proposito, e non va interrotto
+            stalled = (running and duty >= self.stall_duty and abs(hall) < 0.5
+                       and self._afc_idle(eventtime))
             backwards = (running and motor is not self.motor
                          and getattr(motor, "direction_name", "") == "backwards"
                          and self._afc_idle(eventtime))
